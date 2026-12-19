@@ -1,0 +1,22 @@
+{
+  "case_id": "BT-004",
+  "title": "拒絕負數轉帳",
+  "given": {
+    "from_balance": 100,
+    "to_balance": 200
+  },
+  "when": {
+    "amount": -50
+  },
+  "then": {
+    "success": false,
+    "from_balance": 100,
+    "to_balance": 200
+  },
+  "test_fully_qualified_name": "BankTransfer.Tests.NegativeAmountTransferTests.BT004_RejectsNegativeAmountTransfer",
+  "artifacts": {
+    "acceptance_spec": "docs/acceptance.md",
+    "tests": "tests/BankTransfer.Tests/NegativeAmountTransferTests.cs",
+    "implementation": "src/BankTransfer.Core/TransferService.cs"
+  }
+}

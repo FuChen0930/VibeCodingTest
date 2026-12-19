@@ -1,0 +1,11 @@
+{
+  "case_id": "BT-005",
+  "verdict": "changes_requested",
+  "findings": [
+    {
+      "file": "tests/BankTransfer.Tests/TransferLimitTests.cs:7",
+      "evidence": "cases/BT-005.json 第 3–15 行與 docs/acceptance.md 第 27–31 行一致，規則是拒絕單筆超過 500 元的轉帳。現有測試第 10–13 行只驗證轉出餘額 1000 元、轉入餘額 200 元時，轉帳 501 元會回傳 Success = false，且兩方餘額仍為 1000 元與 200 元。src/BankTransfer.Core/TransferService.cs 第 5、12–17 行使用 amount > MaxTransferAmount，因此餘額充足時恰好 500 元會成功。現有測試已覆蓋 501 元的拒絕邊界，缺少 500 元的成功邊界。若把 > 誤改成 >=，現有測試仍會通過。",
+      "suggested_test": "新增 [Fact] BT005_AllowsTransferAtLimit，呼叫 var result = TransferService.Transfer(1000m, 200m, 500m); 並斷言 Assert.True(result.Success); Assert.Equal(500m, result.FromBalance); Assert.Equal(700m, result.ToBalance);"
+    }
+  ]
+}

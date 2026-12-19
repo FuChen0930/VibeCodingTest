@@ -1,0 +1,22 @@
+{
+  "case_id": "BT-005",
+  "title": "拒絕單筆超過 500 元的轉帳",
+  "given": {
+    "from_balance": 1000,
+    "to_balance": 200
+  },
+  "when": {
+    "amount": 501
+  },
+  "then": {
+    "success": false,
+    "from_balance": 1000,
+    "to_balance": 200
+  },
+  "test_fully_qualified_name": "BankTransfer.Tests.TransferLimitTests.BT005_RejectsTransferAboveLimit",
+  "artifacts": {
+    "acceptance_spec": "docs/acceptance.md",
+    "tests": "tests/BankTransfer.Tests/TransferLimitTests.cs",
+    "implementation": "src/BankTransfer.Core/TransferService.cs"
+  }
+}

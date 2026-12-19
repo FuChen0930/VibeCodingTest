@@ -1,0 +1,22 @@
+{
+  "case_id": "BT-003",
+  "title": "轉帳金額為 0 時失敗",
+  "given": {
+    "from_balance": 100,
+    "to_balance": 200
+  },
+  "when": {
+    "amount": 0
+  },
+  "then": {
+    "success": false,
+    "from_balance": 100,
+    "to_balance": 200
+  },
+  "test_fully_qualified_name": "BankTransfer.Tests.ZeroAmountTransferTests.BT003_RejectsZeroAmountTransfer",
+  "artifacts": {
+    "acceptance_spec": "docs/acceptance.md",
+    "tests": "tests/BankTransfer.Tests/ZeroAmountTransferTests.cs",
+    "implementation": "src/BankTransfer.Core/TransferService.cs"
+  }
+}
