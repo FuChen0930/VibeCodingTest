@@ -9,7 +9,7 @@ public static class TransferService
         decimal toBalance,
         decimal amount)
     {
-        if (amount <= 0m || amount > fromBalance || amount > MaxTransferAmount)
+        if (amount <= 0m || amount > fromBalance || amount >= MaxTransferAmount)
         {
             return (false, fromBalance, toBalance);
         }
